@@ -1,0 +1,30 @@
+﻿<Window x:Class="ShoeStore.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Авторизация" Height="450" Width="400" 
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource MainBackground}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- Логотип -->
+            <RowDefinition Height="*"/>    <!-- Поля ввода -->
+            <RowDefinition Height="Auto"/> <!-- Кнопки -->
+        </Grid.RowDefinitions>
+
+        <!-- Логотип (не искажаем пропорции по заданию) -->
+        <Image Source="logo.png" Height="100" Margin="0,0,0,20" Stretch="Uniform"/>
+
+        <StackPanel Grid.Row="1" VerticalAlignment="Center">
+            <TextBlock Text="Логин:" Margin="0,5"/>
+            <TextBox x:Name="TextBoxLogin" Padding="5"/>
+            
+            <TextBlock Text="Пароль:" Margin="0,15,0,5"/>
+            <PasswordBox x:Name="PasswordBoxPass" Padding="5"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Войти как гость" Click="ButtonGuest_Click" Margin="5" Padding="10,5"/>
+            <Button Content="Войти" Click="ButtonLogin_Click" Style="{StaticResource AccentButton}" Width="100"/>
+        </StackPanel>
+    </Grid>
+</Window>
